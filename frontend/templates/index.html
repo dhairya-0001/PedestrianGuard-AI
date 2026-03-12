@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PedestrianGuard AI</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="hud-container">
+        <!-- Header -->
+        <header class="hud-header">
+            <div class="logo">
+                <span class="neon-blue">PEDESTRIAN</span><span class="neon-green">GUARD AI</span>
+            </div>
+            <div class="system-status">
+                <span class="status-indicator active"></span>
+                <span>SYSTEM ONLINE</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="hud-main">
+            <!-- Left Panel: Controls -->
+            <aside class="panel left-panel">
+                <h2 class="panel-title">MODE SELECTOR</h2>
+                <div class="controls">
+                    <button class="hud-btn active" id="btn-webcam">LIVE WEBCAM</button>
+                    <button class="hud-btn" id="btn-video">UPLOAD VIDEO</button>
+                    <button class="hud-btn" id="btn-image">UPLOAD IMAGE</button>
+                </div>
+
+                <div class="upload-section hidden" id="upload-panel">
+                    <input type="file" id="file-upload" class="file-input" accept="image/*,video/*" />
+                    <label for="file-upload" class="hud-btn outline">CHOOSE FILE</label>
+                    <button class="hud-btn submit-btn" id="btn-submit">PROCESS</button>
+                </div>
+            </aside>
+
+            <!-- Center Panel: Video Feed -->
+            <section class="panel center-panel">
+                <div class="video-container">
+                    <div class="scanner-line"></div>
+                    <img id="video-feed" src="/video_feed" alt="Live Feed" />
+                    <div class="crosshair"></div>
+                </div>
+                <!-- Alert Overlay -->
+                <div id="alert-overlay" class="alert-overlay hidden">
+                     <h1 class="alert-text">WARNING: PEDESTRIAN TOO CLOSE</h1>
+                </div>
+            </section>
+
+            <!-- Right Panel: Telemetry -->
+            <aside class="panel right-panel">
+                <h2 class="panel-title">TELEMETRY</h2>
+                <div class="telemetry-box">
+                    <div class="data-row">
+                        <span>FPS</span>
+                        <span id="fps-counter" class="neon-blue value">0.0</span>
+                    </div>
+                    <div class="data-row">
+                        <span>DETECTIONS</span>
+                        <span id="detection-count" class="neon-green value">0</span>
+                    </div>
+                    <div class="data-row">
+                        <span>AVG CONFIDENCE</span>
+                        <span id="conf-score" class="neon-blue value">0%</span>
+                    </div>
+                </div>
+                
+                <h2 class="panel-title mt-4">SAFETY LOG</h2>
+                <div class="log-box" id="safety-log">
+                    <div class="log-entry system">System initialized. Awaiting stream...</div>
+                </div>
+            </aside>
+        </main>
+        
+        <script src="/static/script.js"></script>
+        <script src="/static/animations.js"></script>
+    </div>
+</body>
+</html>
