@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # PedestrianGuard AI
 
 ## Project Overview
@@ -35,3 +36,7 @@ Then open `http://localhost:8000` in your web browser.
 
 ## Resume-Ready Project Description
 *Developed a real-time Pedestrian Detection System simulating ADAS using YOLOv8 and FastAPI. Optimized for CPU inference using frame skipping and resolution scaling, ensuring smooth operation on low-end hardware. Created a custom automotive HUD interface for real-time risk alerts based on bounding box proximity heuristics.*
+=======
+# PedestrianGuard-AI
+Developed a CPU-optimized pedestrian detection system using YOLOv8 and the KITTI dataset, capable of real-time pedestrian identification with safety alerts through an interactive FastAPI-powered web dashboard.
+>>>>>>> b65dfb6b5b5ea77d032f75122fb9b8b8b339487f
